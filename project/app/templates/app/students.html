@@ -1,0 +1,37 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">Students Details</h2>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Age</th>
+            <th>Eligible for Vote</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.sno }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.branch }}</td>
+            <td>{{ s.age }}</td>
+            <td>
+                {% if s.age >= 18 %}
+                    <span class="badge bg-success">Yes</span>
+                {% else %}
+                    <span class="badge bg-danger">No</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
